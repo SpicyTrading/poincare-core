@@ -1,0 +1,208 @@
+[
+ {
+  "mod": "PoincareLib.Topology.Manifold.Smoothing.PrimeReduction.Collars.PositiveCollarStrips",
+  "old": "simpa [u] using hzero a",
+  "new": "simpa [u, -Set.Icc.mk_zero] using hzero a",
+  "why": "merged imports add Mathlib simp lemma Set.Icc.mk_zero"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Manifold.Gluing.Charts",
+  "old": "instance pieceTopologicalSpace (i : I)",
+  "new": "instance (priority := 10) pieceTopologicalSpace (i : I)",
+  "why": "this instance matches every coerced set; once visible to unrelated files it beats the standard subtype topology"
+ },
+ {
+  "mod": "PoincareLib.Analysis.Calculus.Morse.NormalForm",
+  "old": "have hsymm : L.IsSymm",
+  "new": "have hsymm : LinearMap.IsSymm L",
+  "why": "merged imports add Mathlib's LinearMap.BilinForm.IsSymm, which dot notation then picks"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Manifold.SmoothDomain.Embedding",
+  "old": "PUnit).trans B)\n    (rel a)",
+  "new": "_).trans B)\n    (rel a)",
+  "why": "merged imports make the unit type default to universe 1; let the expected type fix it"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Manifold.SmoothDomain.Embedding",
+  "old": "PUnit).trans B) (x, 0)\n    have hy",
+  "new": "_).trans B) (x, 0)\n    have hy",
+  "why": "same universe default"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Manifold.SmoothDomain.Embedding",
+  "old": "PUnit).trans B) (x, 0) := by",
+  "new": "PUnit.{u_1+1}).trans B) (x, 0) := by",
+  "why": "same universe default; a calc step has no expected type to fix it"
+ },
+ {
+  "mod": "PoincareLib.Analysis.Parabolic.WeakRegularity.Interior.Energy.L2Approximation",
+  "old": "\nnoncomputable section\n",
+  "new": "\nnoncomputable section\nset_option synthInstance.maxSize 256\n",
+  "why": "merged imports add Mathlib ErgodicVAdd instances, so the Lp domain-action instance is found by a longer route that exceeds the default size limit 128"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Local.Energy.Comparison.CoupledDifferenceEnergy",
+  "old": "set_option maxHeartbeats 1800000\n",
+  "new": "set_option maxHeartbeats 6000000\n",
+  "why": "with the merged Mathlib imports, the first theorem needs more than 1.8M heartbeats; checked to pass at 6M in about 2 minutes"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Local.Curvature.Energy.CurvatureRateAlgebra",
+  "old": "set_option maxHeartbeats 8000000 in\nset_option synthInstance.maxHeartbeats 200000 in\n",
+  "new": "set_option maxHeartbeats 8000000 in\nset_option synthInstance.maxHeartbeats 1000000 in\n",
+  "why": "with the merged Mathlib imports, an instance search in this theorem needs more than 200000 heartbeats"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Generalized.ReducedGeometry.Measure.Transport.EuclideanChart",
+  "old": "set_option maxHeartbeats 800000 in\n",
+  "new": "set_option maxHeartbeats 3200000 in\n",
+  "why": "with the merged Mathlib imports, this theorem needs more than 800000 heartbeats"
+ },
+ {
+  "mod": "PoincareLib.Topology.Manifold.Smoothing.Dehn.General.Mathlib.AcyclicEdgeChains",
+  "old": "have hav : a w = a z := reachableCut_value_eq G u hadj\n",
+  "new": "have hav : a w = a z := by\n        simp only [a]; convert reachableCut_value_eq G u hadj\n",
+  "why": "merged Mathlib imports supply a real Decidable instance for Reachable, so the lemma and the local let pick different instances; convert closes the instance difference"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Riemannian.Coordinates.Exponential.JetBounds.TensorPullback",
+  "old": "set_option synthInstance.maxHeartbeats 100000\nset_option maxHeartbeats 800000",
+  "new": "set_option synthInstance.maxHeartbeats 400000\nset_option maxHeartbeats 800000"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Surgery.Induction.Schedules.Gluing.Estimates.CoefficientGerms",
+  "old": "  rw [centeredCylinderMetric_smul]\n",
+  "new": "  rw [PoincareMT.MetricSurgery.centeredCylinderMetric_smul]\n"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Generalized.BoundedDistance.SameTime",
+  "old": "RepairedBoundedDistanceTheory.{u} := by",
+  "new": "PoincareMT.DenseTime.BoundedDistanceTheory.{u} := by"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Generalized.BoundedDistance.Main",
+  "old": "RepairedBoundedDistanceTheory.{u} := by",
+  "new": "PoincareMT.DenseTime.BoundedDistanceTheory.{u} := by"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Generalized.BoundedDistance.SameTime",
+  "old": "open scoped PoincareMT.BoundedDistanceSource\n",
+  "new": "\n"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Generalized.BoundedDistance.Main",
+  "old": "open scoped PoincareMT.BoundedDistanceSource\n",
+  "new": "\n"
+ },
+ {
+  "mod": "PoincareLib.Topology.Manifold.Surgery.Reconstruction.Providers",
+  "old": "open scoped PoincareMT.BoundedDistanceSource\n",
+  "new": "\n"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Surgery.Singular.DeepHorn.Providers",
+  "old": "open scoped PoincareMT.FinalSource\n",
+  "new": "\n"
+ },
+ {
+  "mod": "PoincareLib.Geometry.CurveShortening.Comparison.AnnularEvolution.Plateau.Annulus.SeamGeometry",
+  "old": "local notation \"v\" => m64AnnulusSeamTranslation\n",
+  "new": "\n"
+ },
+ {
+  "mod": "PoincareLib.Geometry.CurveShortening.Deformation.MinimalDisk.FillingArea.BoundaryLength",
+  "old": "Manifold.pathELength_comp_of_monotoneOn (I := 𝓡 3)",
+  "new": "Manifold.pathELength_comp_of_monotoneOn (I := 𝓡 3) (M := M)"
+ },
+ {
+  "mod": "PoincareLib.Geometry.CurveShortening.Deformation.MinimalDisk.FillingArea.BoundaryLength",
+  "old": "Manifold.pathELength_comp_of_antitoneOn (I := 𝓡 3)",
+  "new": "Manifold.pathELength_comp_of_antitoneOn (I := 𝓡 3) (M := M)"
+ },
+ {
+  "mod": "PoincareLib.Geometry.CurveShortening.Ramp.LocalEstimates.Second.JetBound",
+  "old": "set_option maxHeartbeats 800000 in\n",
+  "new": "set_option maxHeartbeats 3200000 in\n"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Soliton.ThreeDimensional.Splitting.Global.Realization",
+  "old": "set_option maxHeartbeats 1000000 in\n",
+  "new": "set_option maxHeartbeats 4000000 in\n"
+ },
+ {
+  "mod": "PoincareLib.Topology.Manifold.Diffeomorph.BallExtension.Collar",
+  "old": "hzero ▸ mem_image_of_mem c ⟨mem_univ q, rfl⟩",
+  "new": "by have h0 := Set.mem_image_of_mem c (show (q, (0 : ℝ)) ∈ univ ×ˢ ({0} : Set ℝ) from ⟨mem_univ q, rfl⟩); rw [hzero] at h0; exact h0"
+ },
+ {
+  "mod": "PoincareLib.Topology.Manifold.NeckCap.Geometry.LocalClassification.Protected.ProtectedRestartCompletion",
+  "old": "      exact P.sameUpToReversal_refl\n    · rw [hQP]\n      refine ⟨rfl, rfl",
+  "new": "      try exact P.sameUpToReversal_refl\n    · rw [hQP]\n      refine ⟨rfl, rfl"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Surgery.Singular.DeepHorn.Providers",
+  "old": "m29 := m29GeneralizedBoundedDistance",
+  "new": "m29 := PoincareMT.DenseTime.generalizedBoundedDistance"
+ },
+ {
+  "mod": "PoincareLib.Geometry.RicciFlow.Surgery.Singular.DeepHorn.Providers",
+  "old": "exact (twoDimensionalClassificationTheory",
+  "new": "exact (PoincareMT.twoDimensionalAncientAndShrinkingSolitonClassification"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Spacetime.Basic",
+  "old": "instance (F : GeneralizedFlowSpacetime n X time I) :\n    ChartedSpace (ModelProd",
+  "new": "instance instChartedSpaceModelProdEuclideanHalfSpaceOfNatNatEuclideanSpaceRealFinPoint (F : GeneralizedFlowSpacetime n X time I) :\n    ChartedSpace (ModelProd"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Spacetime.Basic",
+  "old": "instance (F : GeneralizedFlowSpacetime n X time I) : T2Space F.Point",
+  "new": "instance instT2SpacePoint (F : GeneralizedFlowSpacetime n X time I) : T2Space F.Point"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Spacetime.Basic",
+  "old": "instance (F : GeneralizedFlowSpacetime n X time I) : T3Space F.Point",
+  "new": "instance instT3SpacePoint (F : GeneralizedFlowSpacetime n X time I) : T3Space F.Point"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Spacetime.Basic",
+  "old": "instance (F : GeneralizedFlowSpacetime n X time I) :\n    SecondCountableTopology F.Point",
+  "new": "instance instSecondCountableTopologyPoint (F : GeneralizedFlowSpacetime n X time I) :\n    SecondCountableTopology F.Point"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Spacetime.Slice",
+  "old": "instance (S : SpacetimeSliceGeometry F t) :\n    ChartedSpace",
+  "new": "instance instChartedSpaceEuclideanSpaceRealFinPoint (S : SpacetimeSliceGeometry F t) :\n    ChartedSpace"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Spacetime.Slice",
+  "old": "instance (S : SpacetimeSliceGeometry F t) : T3Space",
+  "new": "instance instT3SpacePoint (S : SpacetimeSliceGeometry F t) : T3Space"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Spacetime.Slice",
+  "old": "instance (S : SpacetimeSliceGeometry F t) :\n    SecondCountableTopology",
+  "new": "instance instSecondCountableTopologyPoint (S : SpacetimeSliceGeometry F t) :\n    SecondCountableTopology"
+ },
+ {
+  "mod": "PoincareLib.Geometry.Spacetime.Slice",
+  "old": "instance (S : SpacetimeSliceGeometry F t) : MeasurableSpace",
+  "new": "instance instMeasurableSpacePoint (S : SpacetimeSliceGeometry F t) : MeasurableSpace"
+ },
+ {
+  "mod": "PoincareLib.Geometry.CurveShortening.Evolution.CovariantGeometry",
+  "old": "instance (C : SpacetimeCharts n M a b) :\n    ChartedSpace",
+  "new": "instance instChartedSpaceEuclideanSpaceRealFinHAddNatOfNatPoint (C : SpacetimeCharts n M a b) :\n    ChartedSpace"
+ },
+ {
+  "mod": "PoincareLib.Geometry.CurveShortening.Evolution.CovariantGeometry",
+  "old": "instance (C : CircleGeometry circumference) :\n    ChartedSpace",
+  "new": "instance instChartedSpaceEuclideanSpaceRealFinOfNatNatPoint (C : CircleGeometry circumference) :\n    ChartedSpace"
+ },
+ {
+  "mod": "PoincareLib.Geometry.CurveShortening.Evolution.CovariantGeometry",
+  "old": "instance (P : CircleProductCharts C n M) :\n    ChartedSpace",
+  "new": "instance instChartedSpaceEuclideanSpaceRealFinHAddNatOfNatPoint (P : CircleProductCharts C n M) :\n    ChartedSpace"
+ }
+]
