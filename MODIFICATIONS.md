@@ -25,7 +25,9 @@ Trimmed, merged, and packaged for Left to Solve by Jonathan Hart Ellis, with Cla
 5. **Deduplicated.** Three theorems whose statement and proof repeated an earlier one were turned
    into aliases.
 6. **Added.** `PoincareMT.R3H2` at the end of `Part498.lean`: the topological Poincaré theorem in
-   the exact form of the Left to Solve step R3.H2 (6 lines).
+   the exact form of the Left to Solve step R3.H2 (6 lines). `PoincareCore/Main.lean` (added in
+   v1.1.0) states upstream's two Comparator endpoints under readable names,
+   `PoincareCore.smoothPoincare` and `PoincareCore.topologicalPoincare`, and proves them from the library.
 7. **Renamed.** Module names were changed to `PoincareCore.PartNNN`, and import lines already
    implied by other imports were dropped.
 8. **Build fixes.** In `Part036.lean` and `Part169.lean` the build script removed a namespace that no
